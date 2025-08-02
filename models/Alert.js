@@ -12,7 +12,9 @@ const AlertSchema = new mongoose.Schema(
                 'Route Started',
                 'Route Ended',
                 'High Temperature',
-                'Low Temperature'
+                'Low Temperature',
+                'Low Humidity',
+                'High Humidity'
             ]
         },
         description: { type: String, required: true }

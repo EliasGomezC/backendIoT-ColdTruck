@@ -4,11 +4,9 @@ const autoIncrementId = require("../plugins/autoIncrementId");
 const AlertSchema = new mongoose.Schema(
     {
         IDAlert: { type: Number, required: true },
-        type: { type: String, required: true },
-        description: { type: String, required: true },
-        dateTime: { type: Date, required: true },
-        temperature: Number,
-        humidity: Number,
+        dateTime: { type: Date, required: true, default: Date.now },
+        temperature: { type: Number },
+        humidity: { type: Number }
     },
     { _id: false }
 );
@@ -35,7 +33,7 @@ const TripSchema = new mongoose.Schema(
         IDCargoType: { type: Number, required: true },
         alerts: [AlertSchema]
     },
-    { _id: false, timestamps: true }
+    { timestamps: true }
 );
 
 TripSchema.pre('save', autoIncrementId('Trip'));
